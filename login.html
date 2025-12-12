@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập | Lớp A1 - K50</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome (for icons in main site if needed) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Boxicons (for template icons) -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Background Animation (from original site) -->
+    <div class="background-animation"></div>
+
+    <div class="slide-container">
+        <!-- Viewer Login (Default Visible) -->
+        <div class="form-box login">
+            <form id="viewerForm">
+                <h1>Thành Viên</h1>
+                <div class="input-box">
+                    <input type="text" id="viewerName" placeholder="Họ và tên của bạn" required autocomplete="off">
+                    <i class='bx bxs-user'></i>
+                </div>
+                <div id="viewerErrorMessage" class="error-message text-danger"
+                    style="margin-bottom: 15px; font-size: 0.9rem;"></div>
+
+                <button type="submit" class="btn">Vào Lớp</button>
+            </form>
+        </div>
+
+        <!-- Admin Login (Hidden initially, slides in) -->
+        <div class="form-box register">
+            <form id="adminForm">
+                <h1>Admin</h1>
+                <div class="input-box">
+                    <input type="text" id="username" placeholder="Tên đăng nhập" required autocomplete="off">
+                    <i class='bx bxs-user-badge'></i>
+                </div>
+                <div class="input-box">
+                    <input type="password" id="password" placeholder="Mật khẩu" required>
+                    <i class='bx bxs-lock-alt'></i>
+                </div>
+                <div id="errorMessage" class="error-message text-danger"
+                    style="margin-bottom: 15px; font-size: 0.9rem;"></div>
+                <button type="submit" class="btn">Đăng Nhập</button>
+            </form>
+        </div>
+
+        <!-- Toggle Box (Overlay) -->
+        <div class="toggle-box">
+            <!-- Left Panel (Visible by default alongside Viewer Form) -->
+            <!-- Offers transition to Admin -->
+            <div class="toggle-panel toggle-left">
+                <h1>Admin?</h1>
+                <p>Đăng nhập trang quản trị</p>
+                <button class="btn register-btn">Đăng nhập Admin</button>
+            </div>
+
+            <!-- Right Panel (Visible when Active/Admin) -->
+            <!-- Offers transition to Viewer -->
+            <div class="toggle-panel toggle-right">
+                <h1>Thành Viên?</h1>
+                <p>Trở về trang thành viên</p>
+                <button class="btn login-btn">Quay lại</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data & Script -->
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        const container = document.querySelector('.slide-container');
+        const registerBtn = document.querySelector('.register-btn'); // Left Panel Button (Go Admin)
+        const loginBtn = document.querySelector('.login-btn'); // Right Panel Button (Go Back)
+
+        registerBtn.addEventListener('click', () => {
+            container.classList.add('active');
+        });
+
+        loginBtn.addEventListener('click', () => {
+            container.classList.remove('active');
+        });
+
+
+
+    </script>
+    <script src="js/theme_settings.js"></script>
+</body>
+
+</html>

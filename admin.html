@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Lớp A1K50</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="admin-body">
+    <div class="background-animation"></div>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Admin A1K50</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li id="nav-dashboard" class="active"><a href="#" onclick="showSection('dashboard')"><i
+                            class="fa-solid fa-chart-line"></i> Tổng Quan</a></li>
+                <li id="nav-notifications"><a href="#" onclick="showSection('notifications')"><i
+                            class="fa-solid fa-bullhorn"></i> Quản Lý Thông Báo</a></li>
+                <li id="nav-members"><a href="#" onclick="showSection('members')"><i class="fa-solid fa-users"></i>
+                        Thành Viên</a></li>
+                <li id="nav-media"><a href="#" onclick="showSection('media')"><i class="fa-solid fa-images"></i> Thư
+                        Viện Ảnh</a></li>
+                <li id="nav-settings"><a href="#" onclick="showSection('settings')"><i
+                            class="fa-solid fa-wand-magic-sparkles"></i>
+                        Giao Diện</a></li>
+                <li class="logout-item"><a href="#" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i>
+                        Đăng Xuất</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <!-- Sidebar Toggle (Tornado) -->
+                <div id="menuToggle" style="margin-right: 20px;">
+                    <input id="sidebarToggle" type="checkbox" style="display: none;">
+                    <label class="toggle" for="sidebarToggle">
+                        <div class="bar bar--top"></div>
+                        <div class="bar bar--middle"></div>
+                        <div class="bar bar--bottom"></div>
+                    </label>
+                </div>
+
+                <div class="welcome-text">Xin chào, <strong>A1K50 Admin</strong>!</div>
+                <div class="user-profile">
+                    <!-- <img src="img/admin-avatar.jpg" alt="Admin Avatar"> -->
+                    <i class="fa-solid fa-user-circle fa-2x"></i>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+
+                <!-- DASHBOARD (Default) -->
+                <section id="section-dashboard" class="dashboard-section-group">
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-4">
+                            <div class="dashboard-section text-center">
+                                <h3><i class="fa-solid fa-bullhorn text-warning"></i></h3>
+                                <h4 class="mt-2">Thông Báo</h4>
+                                <p class="text-white-50" id="stat-notif-count">0</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="dashboard-section text-center">
+                                <h3><i class="fa-solid fa-images text-info"></i></h3>
+                                <h4 class="mt-2">Media</h4>
+                                <p class="text-white-50" id="stat-media-count">0</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="dashboard-section text-center">
+                                <h3><i class="fa-solid fa-users text-success"></i></h3>
+                                <h4 class="mt-2">Thành Viên</h4>
+                                <p class="text-white-50" id="stat-member-count">56</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-section">
+                        <h3>Chào mừng trở lại!</h3>
+                        <p class="text-white-50">Sử dụng menu bên trái để quản lý các nội dung của website.</p>
+                    </div>
+                </section>
+
+                <!-- NOTIFICATIONS SECTION -->
+                <section id="section-notifications" class="dashboard-section-group" style="display: none;">
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h3>Quản Lý Thông Báo Lớp</h3>
+                            <button class="btn primary-btn btn-sm" onclick="openModal()">
+                                <i class="fa-solid fa-plus"></i> Thêm Thông Báo
+                            </button>
+                        </div>
+                        <div class="card-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Tiêu Đề</th>
+                                        <th>Nội Dung</th>
+                                        <th>Ngày Đăng</th>
+                                        <th>Hành Động</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="notificationTableBody">
+                                    <!-- Data will be loaded here via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MEMBERS SECTION -->
+                <section id="section-members" class="dashboard-section-group" style="display: none;">
+                    <div class="dashboard-section">
+                        <!-- Header Container -->
+                        <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-3">
+                            <h3 style="margin-bottom: 0;">Quản Lý Thành Viên</h3>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-danger btn-sm" onclick="deleteAllMembers()">
+                                    <i class="fa-solid fa-dumpster-fire"></i> RESET
+                                </button>
+                                <button class="btn btn-danger btn-sm" id="btn-bulk-delete" style="display: none;"
+                                    onclick="bulkDeleteMembers()">
+                                    <i class="fa-solid fa-trash"></i> Xóa (<span id="selected-count">0</span>)
+                                </button>
+                                <button class="btn btn-primary btn-sm" onclick="openMemberModal()">
+                                    <i class="fa-solid fa-plus"></i> Thêm
+                                </button>
+                                <button class="btn btn-primary btn-sm" onclick="openImportModal()">
+                                    <i class="fa-solid fa-file-import"></i> Nhập Nhanh
+                                </button>
+                                <a href="members.html" target="_blank" class="btn btn-primary btn-sm"
+                                    style="width: auto !important;">
+                                    <i class="fa-solid fa-eye"></i> Xem Trang
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 search-bar-container">
+                            <input type="text" id="adminMemberSearch" class="form-control"
+                                placeholder="Tìm kiếm thành viên..."
+                                style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2);">
+                        </div>
+
+                        <div class="card-table">
+                            <table>
+                                <thead>
+                                    <th style="width: 40px; text-align: center;">
+                                        <input id="selectAllMembers" type="checkbox" onchange="toggleSelectAll()"
+                                            style="cursor: pointer; width: 16px; height: 16px;">
+                                    </th>
+                                    <th>STT</th>
+                                    <th>Avatar</th>
+                                    <th>Họ và Tên</th>
+                                    <th>Vai trò</th>
+                                    <th>Hành động</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="membersTableBody">
+                                    <!-- Members will be loaded here via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MEDIA SECTION -->
+                <section id="section-media" class="dashboard-section-group" style="display: none;">
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h3>Quản Lý Thư Viện (Ảnh/Video)</h3>
+                            <button class="btn primary-btn btn-sm" onclick="openMediaModal()">
+                                <i class="fa-solid fa-cloud-upload-alt"></i> Upload Media
+                            </button>
+                        </div>
+                        <div class="card-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Xem trước</th>
+                                        <th>Loại</th>
+                                        <th>Mô tả</th>
+                                        <th>Ngày</th>
+                                        <th>Xóa</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="mediaTableBody">
+                                    <!-- Media list will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SETTINGS SECTION -->
+                <section id="section-settings" class="dashboard-section-group" style="display: none;">
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h3><i class="fa-solid fa-swatchbook"></i> Cài Đặt Giao Diện (Liquid Glass)</h3>
+                            <button class="btn btn-primary btn-sm" onclick="saveThemeSettings()">
+                                <i class="fa-solid fa-save"></i> Lưu Cấu Hình
+                            </button>
+                        </div>
+
+                        <div class="row g-4 text-white">
+                            <!-- Helper Text -->
+                            <div class="col-12">
+                                <p class="text-muted"><i class="fa-solid fa-circle-info"></i> Thay đổi sẽ áp dụng ngay
+                                    lập tức cho tất cả các nút và hiệu ứng kính.</p>
+                            </div>
+
+                            <!-- 1. Animation Speed -->
+                            <div class="col-md-6">
+                                <label class="form-label d-flex justify-content-between">
+                                    <span>Tốc độ chuyển động (Giây)</span>
+                                    <span id="val-speed" class="fw-bold text-accent">4s</span>
+                                </label>
+                                <input type="range" class="form-range" id="setting-speed" min="1" max="20" step="0.5"
+                                    value="4" oninput="updateThemePreview()">
+                            </div>
+
+                            <!-- 2. Glass Blur -->
+                            <div class="col-md-6">
+                                <label class="form-label d-flex justify-content-between">
+                                    <span>Độ mờ kính (Blur)</span>
+                                    <span id="val-blur" class="fw-bold text-accent">15px</span>
+                                </label>
+                                <input type="range" class="form-range" id="setting-blur" min="0" max="50" step="1"
+                                    value="15" oninput="updateThemePreview()">
+                            </div>
+
+                            <!-- 3. Opacity (Visibility) -->
+                            <div class="col-md-6">
+                                <label class="form-label d-flex justify-content-between">
+                                    <span>Độ đậm (Opacity)</span>
+                                    <span id="val-opacity" class="fw-bold text-accent">0.2</span>
+                                </label>
+                                <input type="range" class="form-range" id="setting-opacity" min="0.05" max="1"
+                                    step="0.05" value="0.2" oninput="updateThemePreview()">
+                            </div>
+
+                            <!-- 4. Glow Intensity -->
+                            <div class="col-md-6">
+                                <label class="form-label d-flex justify-content-between">
+                                    <span>Độ phát sáng (Glow)</span>
+                                    <span id="val-glow" class="fw-bold text-accent">0.3</span>
+                                </label>
+                                <input type="range" class="form-range" id="setting-glow" min="0" max="1" step="0.1"
+                                    value="0.3" oninput="updateThemePreview()">
+                            </div>
+
+                            <!-- Reset Default -->
+                            <div class="col-12 mt-4 text-end">
+                                <button class="btn btn-sm btn-danger w-auto" onclick="resetThemeSettings()">
+                                    <i class="fa-solid fa-rotate-left"></i> Khôi phục mặc định
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Adding Notification -->
+    <div id="notifyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Thêm Thông Báo Mới</h2>
+            <form id="notifyForm">
+                <input type="hidden" id="notifyId">
+                <div class="form-group">
+                    <label>Tiêu đề:</label>
+                    <input type="text" id="notifyTitle" required placeholder="Nhập tiêu đề..." class="form-control"
+                        style="background: rgba(15,23,42,0.6); color: white; border: 1px solid rgba(255,255,255,0.2); padding: 1rem; border-radius: 12px; width: 100%;">
+                </div>
+                <div class="form-group">
+                    <label>Nội dung:</label>
+                    <textarea id="notifyContent" rows="8" required placeholder="Nhập nội dung..." class="form-control"
+                        style="background: rgba(15,23,42,0.6); color: white; border: 1px solid rgba(255,255,255,0.2); padding: 1rem; border-radius: 12px; width: 100%; resize: vertical; min-height: 150px;"></textarea>
+                </div>
+                <button type="submit" class="btn primary-btn" style="width: 100%;">Lưu Thông Báo</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADVANCED MEDIA MODAL (Integrated from Previous Version) -->
+    <div id="mediaModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeMediaModal()">&times;</span>
+            <h2>Upload Ảnh / Video</h2>
+            <form id="mediaForm">
+                <div class="form-group mb-3">
+                    <label>Nguồn Media:</label>
+                    <div class="d-flex gap-3 mt-1">
+                        <label><input type="radio" name="mediaSource" value="file" checked
+                                onclick="toggleSource('file')"> Tải File lên (Local)</label>
+                        <label><input type="radio" name="mediaSource" value="url" onclick="toggleSource('url')"> Link
+                            Online</label>
+                        <label class="text-warning"><input type="radio" name="mediaSource" value="auto"
+                                onclick="toggleSource('auto')"> 🚀 Upload Tự Động (ImgBB)</label>
+                    </div>
+                </div>
+
+                <!-- 1. Local File -->
+                <div class="form-group" id="fileGroup">
+                    <label>Chọn File (Max 3MB):</label>
+                    <input type="file" id="mediaFile" accept="image/*,video/*">
+                </div>
+
+                <!-- 2. Manual URL -->
+                <div class="form-group" id="urlGroup" style="display: none;">
+                    <label>Dán Link Ảnh/Video (URL):</label>
+                    <input type="url" id="mediaUrl" placeholder="https://example.com/anh.jpg">
+                    <small class="text-white-50">Lưu ý: Link phải là link trực tiếp (kết thúc bằng .jpg, .png,
+                        .mp4...).</small>
+                </div>
+
+                <!-- 3. Auto ImgBB -->
+                <div class="form-group" id="autoGroup" style="display: none;">
+                    <div class="p-3 mb-3"
+                        style="background: rgba(99, 102, 241, 0.1); border: 1px dashed var(--primary-color); border-radius: 12px;">
+                        <label>1. Nhập API Key (ImgBB):</label>
+                        <input type="text" id="imgbbKey" placeholder="Paste Key vào đây (Lưu tự động)"
+                            style="margin-bottom: 10px;">
+                        <small class="d-block text-white-50 mb-2">Đăng ký file tại <a href="https://api.imgbb.com/"
+                                target="_blank" class="text-info">api.imgbb.com</a> (Miễn phí).</small>
+
+                        <label>2. Chọn Ảnh:</label>
+                        <input type="file" id="autoMediaFile" accept="image/*">
+                        <p id="uploadStatus" class="mt-2 text-success" style="display:none;"></p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Mô tả / Chú thích:</label>
+                    <input type="text" id="mediaCaption" placeholder="Ví dụ: Hội trại 26/3..." required>
+                </div>
+                <div class="form-group">
+                    <label>Loại Media:</label>
+                    <select id="mediaType" class="form-control"
+                        style="background: rgba(15,23,42,0.6); color: white; border: 1px solid var(--glass-border); padding: 0.8rem; border-radius: 12px; width: 100%;">
+                        <option value="image">Ảnh</option>
+                        <option value="video">Video</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Ngày sự kiện:</label>
+                    <input type="date" id="mediaDate" required
+                        style="background: rgba(15,23,42,0.6); color: white; border: 1px solid var(--glass-border); padding: 0.8rem; border-radius: 12px; width: 100%;">
+                </div>
+                <button type="submit" class="btn primary-btn" style="width: 100%;">Lưu ngay</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Adding/Editing Member -->
+    <div id="memberModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeMemberModal()">&times;</span>
+            <h2 id="memberModalTitle">Thêm Thành Viên</h2>
+            <form id="memberForm">
+                <input type="hidden" id="memberId">
+                <div class="form-group">
+                    <label>Họ và Tên:</label>
+                    <input type="text" id="memberName" required placeholder="Nhập tên đầy đủ...">
+                </div>
+                <div class="form-group">
+                    <label>Vai Trò:</label>
+                    <select id="memberRole" class="form-control" style="background: rgba(15,23,42,0.6); color: white;">
+                        <option value="member">Thành Viên</option>
+                        <option value="teacher">Giáo Viên Chủ Nhiệm</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn primary-btn" style="width: 100%;">Lưu</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Import Members -->
+    <div id="importModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeImportModal()">&times;</span>
+            <h2>Nhập Danh Sách Thành Viên (Mỗi tên 1 dòng)</h2>
+            <form id="importForm">
+                <div class="form-group">
+                    <textarea id="importList" rows="10" class="form-control"
+                        placeholder="Nhập danh sách tên...&#10;Hỗ trợ:&#10;- Mỗi tên một dòng&#10;- Hoặc ngăn cách bởi dấu phẩy (Tùng, Cúc, Trúc, Mai)"
+                        style="background: rgba(15,23,42,0.6); color: white; border: 1px solid rgba(255,255,255,0.2); width: 100%; padding: 10px;"></textarea>
+                </div>
+                <button type="submit" class="btn primary-btn" style="width: 100%;">Nhập Ngay</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SVG Filter for Liquid Glass -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"
+        style="position:absolute; overflow:hidden; pointer-events:none;">
+        <defs>
+            <filter id="glass-distortion" x="0%" y="0%" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.008 0.008" numOctaves="2" seed="92" result="noise" />
+                <feGaussianBlur in="noise" stdDeviation="2" result="blurred" />
+                <feDisplacementMap in="SourceGraphic" in2="blurred" scale="30" xChannelSelector="R"
+                    yChannelSelector="G" />
+            </filter>
+        </defs>
+    </svg>
+
+    <script src="js/script.js"></script> <!-- Custom JS -->
+    <script src="js/data.js"></script>
+    <script src="js/theme_settings.js"></script>
+    <script src="js/admin.js"></script>
+    <!-- Admin Login Logic Override -->
+    <!-- We'll assume admin check is inside admin.js or auth logic. -->
+    <script>
+        // Check Admin Auth
+        if (sessionStorage.getItem('userRole') !== 'admin') {
+            window.location.href = 'login.html';
+        }
+
+        // ================= MEDIA LOGIC (ADVANCED) =================
+        // Helper Functions for Advanced Form
+        function toggleSource(type) {
+            document.getElementById('fileGroup').style.display = 'none';
+            document.getElementById('urlGroup').style.display = 'none';
+            document.getElementById('autoGroup').style.display = 'none';
+
+            document.getElementById('mediaFile').required = false;
+            document.getElementById('mediaUrl').required = false;
+            document.getElementById('autoMediaFile').required = false;
+
+            if (type === 'file') {
+                document.getElementById('fileGroup').style.display = 'block';
+                document.getElementById('mediaFile').required = true;
+            } else if (type === 'url') {
+                document.getElementById('urlGroup').style.display = 'block';
+                document.getElementById('mediaUrl').required = true;
+            } else if (type === 'auto') {
+                document.getElementById('autoGroup').style.display = 'block';
+                document.getElementById('autoMediaFile').required = true;
+            }
+        }
+
+        async function uploadToImgBB(file, key) {
+            const formData = new FormData();
+            formData.append('image', file);
+            try {
+                const response = await fetch(`https://api.imgbb.com/1/upload?key=${key}`, {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                if (data.success) return data.data.url;
+                else throw new Error(data.error.message);
+            } catch (err) { throw err; }
+        }
+
+        // ADVANCED SUBMIT HANDLER
+        document.getElementById('mediaForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const sourceMode = document.querySelector('input[name="mediaSource"]:checked').value;
+            const caption = document.getElementById('mediaCaption').value;
+            const type = document.getElementById('mediaType').value;
+            const dateInput = document.getElementById('mediaDate').value;
+            const date = dateInput || new Date().toISOString().split('T')[0];
+
+            let payload = { type: type, caption: caption, date: date };
+
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.textContent;
+            btn.textContent = 'Đang Xử Lý...';
+            btn.disabled = true;
+            const statusMsg = document.getElementById('uploadStatus');
+
+            try {
+                if (sourceMode === 'file') {
+                    const fileInput = document.getElementById('mediaFile');
+                    if (fileInput.files.length > 0) payload.blob = fileInput.files[0];
+                } else if (sourceMode === 'url') {
+                    const urlInput = document.getElementById('mediaUrl');
+                    if (urlInput.value) payload.src = urlInput.value.trim();
+                } else if (sourceMode === 'auto') {
+                    const autoInput = document.getElementById('autoMediaFile');
+                    const keyInput = document.getElementById('imgbbKey');
+                    const key = keyInput.value.trim();
+                    if (!key) throw new Error('Vui lòng nhập API Key ImgBB!');
+                    localStorage.setItem('imgbb_key', key);
+                    if (autoInput.files.length > 0) {
+                        btn.textContent = 'Đang Upload lên Cloud...';
+                        statusMsg.style.display = 'block';
+                        statusMsg.textContent = 'Đang kết nối ImgBB...';
+                        const directLink = await uploadToImgBB(autoInput.files[0], key);
+                        payload.src = directLink;
+                        statusMsg.textContent = 'Upload thành công! Đang lưu...';
+                    }
+                }
+
+                await db.addMedia(payload);
+                renderMediaTable();
+                closeMediaModal();
+                if (statusMsg) statusMsg.style.display = 'none';
+
+            } catch (err) {
+                alert('Lỗi: ' + err.message);
+                if (statusMsg) statusMsg.textContent = 'Lỗi: ' + err.message;
+            } finally {
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
+        });
+
+        // Initialize Defaults on Open
+        function openMediaModal() {
+            document.getElementById('mediaForm').reset();
+            const key = localStorage.getItem('imgbb_key');
+            if (key) document.getElementById('imgbbKey').value = key;
+            toggleSource('file');
+
+            // Date Logic
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('mediaDate');
+            dateInput.value = today;
+            dateInput.max = today;
+
+            document.getElementById('mediaModal').style.display = 'block';
+        }
+
+        function closeMediaModal() {
+            document.getElementById('mediaModal').style.display = 'none';
+        }
+
+        async function renderMediaTable() {
+            const tbody = document.getElementById('mediaTableBody');
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center">Đang tải dữ liệu...</td></tr>';
+            try {
+                const mediaList = await db.getAllMedia();
+                tbody.innerHTML = '';
+                if (mediaList.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center">Chưa có dữ liệu nào.</td></tr>';
+                    return;
+                }
+                mediaList.forEach(item => {
+                    const tr = document.createElement('tr');
+                    let preview = '';
+                    const objUrl = item.blob ? URL.createObjectURL(item.blob) : item.src;
+                    if (item.type === 'image') {
+                        preview = `<img src="${objUrl}" style="width: 60px; height: 40px; object-fit: cover; border-radius: 4px;">`;
+                    } else {
+                        preview = `<i class="fa-solid fa-video"></i> Video`;
+                    }
+                    tr.innerHTML = `
+                        <td>${preview}</td>
+                        <td>${item.type === 'image' ? 'Ảnh' : 'Video'}</td>
+                        <td>${item.caption}</td>
+                        <td>${item.date}</td>
+                        <td><button class="btn-icon delete" onclick="deleteMedia(${item.id})"><i class="fa-solid fa-trash"></i></button></td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (err) {
+                console.error("Error loading media:", err);
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-danger">Lỗi tải dữ liệu.</td></tr>';
+            }
+        }
+
+        async function deleteMedia(id) {
+            if (confirm('Xóa media này?')) {
+                try { await db.deleteMedia(id); renderMediaTable(); }
+                catch (err) { alert('Lỗi xóa media: ' + err); }
+            }
+        }
+
+        // ================= DASHBOARD & NOTIFICATION LOGIC =================
+
+        let notifications = JSON.parse(localStorage.getItem('classNotifications')) || [
+            { id: 1, title: 'Họp lớp đầu năm', content: 'Mọi người nhớ đi họp đầy đủ vào 8h sáng Chủ Nhật.', date: '2025-12-12' },
+            { id: 2, title: 'Nộp quỹ lớp', content: 'Hạn chót nộp quỹ lớp là ngày 15/12 nhé.', date: '2025-12-10' }
+        ];
+
+        function renderTable() {
+            const tbody = document.getElementById('notificationTableBody');
+            tbody.innerHTML = '';
+            notifications.forEach(notif => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>#${notif.id}</td>
+                    <td>${notif.title}</td>
+                    <td>${notif.content.substring(0, 50)}...</td>
+                    <td>${notif.date}</td>
+                    <td class="action-cells">
+                        <button class="btn-icon edit" onclick="editNotify(${notif.id})"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn-icon delete" onclick="deleteNotify(${notif.id})"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function openModal() {
+            document.getElementById('notifyForm').reset();
+            document.getElementById('notifyId').value = '';
+            document.getElementById('modalTitle').textContent = 'Thêm Thông Báo Mới';
+            document.getElementById('notifyModal').style.display = 'block';
+        }
+
+        function closeModal() { document.getElementById('notifyModal').style.display = 'none'; }
+
+        function editNotify(id) {
+            const item = notifications.find(n => n.id === id);
+            if (item) {
+                document.getElementById('notifyId').value = item.id;
+                document.getElementById('notifyTitle').value = item.title;
+                document.getElementById('notifyContent').value = item.content;
+                document.getElementById('modalTitle').textContent = 'Sửa Thông Báo';
+                document.getElementById('notifyModal').style.display = 'block';
+            }
+        }
+
+        function deleteNotify(id) {
+            if (confirm('Bạn có chắc muốn xóa không?')) {
+                notifications = notifications.filter(n => n.id !== id);
+                saveData();
+                renderTable();
+            }
+        }
+
+        document.getElementById('notifyForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('notifyId').value;
+            const title = document.getElementById('notifyTitle').value;
+            const content = document.getElementById('notifyContent').value;
+            const date = new Date().toISOString().split('T')[0];
+
+            if (id) {
+                const index = notifications.findIndex(n => n.id == id);
+                if (index !== -1) notifications[index] = { ...notifications[index], title, content };
+            } else {
+                const newId = notifications.length > 0 ? Math.max(...notifications.map(n => n.id)) + 1 : 1;
+                notifications.push({ id: newId, title, content, date });
+            }
+            saveData();
+            renderTable();
+            closeModal();
+        });
+
+        function saveData() { localStorage.setItem('classNotifications', JSON.stringify(notifications)); }
+
+        // ================= NAVIGATION LOGIC =================
+        function showSection(sectionId) {
+            document.querySelectorAll('.dashboard-section-group').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.sidebar-menu li').forEach(el => el.classList.remove('active'));
+            document.getElementById(`section-${sectionId}`).style.display = 'block';
+            document.getElementById(`nav-${sectionId}`).classList.add('active');
+        }
+
+        // ================= MEMBERS LOGIC (ADVANCED) =================
+        let membersData = [];
+        function loadMembersData() {
+            const stored = localStorage.getItem('classMembers');
+            if (stored) {
+                membersData = JSON.parse(stored);
+                let migrated = false;
+                membersData.forEach(m => { if (m.role === 'admin') { m.role = 'teacher'; migrated = true; } });
+                if (migrated) saveMembersData();
+            } else if (typeof CLASS_MEMBERS !== 'undefined') {
+                membersData = CLASS_MEMBERS.map((name, index) => ({
+                    id: Date.now() + index,
+                    name: name,
+                    role: name === "Lê Thị Hương" ? "teacher" : "member"
+                }));
+                saveMembersData();
+            }
+        }
+        function saveMembersData() { localStorage.setItem('classMembers', JSON.stringify(membersData)); updateStats(); }
+
+        function renderAdminMembers(filter = '') {
+            const tbody = document.getElementById('membersTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            if (!Array.isArray(membersData)) membersData = [];
+            let displayList = membersData;
+            if (filter) displayList = membersData.filter(m => m && m.name && m.name.toLowerCase().includes(filter.toLowerCase()));
+
+            displayList.sort((a, b) => {
+                const roleA = a.role || 'member';
+                const roleB = b.role || 'member';
+                if (roleA === 'teacher') return -1;
+                if (roleB === 'teacher') return 1;
+                return (a.name || '').localeCompare(b.name || '');
+            });
+
+            document.getElementById('selected-count').textContent = '0';
+            if (displayList.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center">Không tìm thấy thành viên (hoặc chưa có dữ liệu).</td></tr>';
+                return;
+            }
+
+            displayList.forEach((member, index) => {
+                if (!member) return;
+                const tr = document.createElement('tr');
+                const role = member.role || 'member';
+                const isTeacher = role === 'teacher';
+                let safeName = member.name || 'Thành viên mới';
+                if (filter && safeName.toLowerCase().includes(filter.toLowerCase())) {
+                    const regex = new RegExp(`(${filter})`, 'gi');
+                    safeName = safeName.replace(regex, '<span class="text-warning fw-bold">$1</span>');
+                }
+                const parts = (member.name || '').trim().split(/\s+/);
+                let initials = "TV";
+                if (parts.length > 0 && parts[0]) initials = parts[0].substring(0, 2).toUpperCase();
+                const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(initials)}&background=${isTeacher ? 'ef4444' : 'random'}&color=fff&size=40`;
+
+                tr.innerHTML = `
+                    <td style="text-align: center;"><input type="checkbox" class="member-checkbox" value="${member.id}" onchange="updateBulkActionState()" style="cursor: pointer;"></td>
+                    <td>${index + 1}</td>
+                    <td><img src="${avatarUrl}" class="rounded-circle" width="30" height="30"></td>
+                    <td>${safeName}</td>
+                    <td>
+                        <select onchange="changeRole(${member.id}, this.value)" class="form-select-sm role-select ${isTeacher ? 'text-danger' : 'text-white'}" style="border: 1px solid rgba(255,255,255,0.2);">
+                            <option value="member" ${!isTeacher ? 'selected' : ''}>Thành viên</option>
+                            <option value="teacher" ${isTeacher ? 'selected' : ''}>GVCN</option>
+                        </select>
+                    </td>
+                    <td>
+                        <button class="btn-icon edit" onclick="editMember(${member.id})"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn-icon delete" onclick="deleteMember(${member.id})"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            updateBulkActionState();
+        }
+
+        function openMemberModal() {
+            document.getElementById('memberForm').reset();
+            document.getElementById('memberId').value = '';
+            document.getElementById('memberModalTitle').textContent = 'Thêm Thành Viên';
+            document.getElementById('memberModal').style.display = 'block';
+        }
+        function closeMemberModal() { document.getElementById('memberModal').style.display = 'none'; }
+        function editMember(id) {
+            const member = membersData.find(m => m.id === id);
+            if (member) {
+                document.getElementById('memberId').value = member.id;
+                document.getElementById('memberName').value = member.name;
+                document.getElementById('memberRole').value = member.role;
+                document.getElementById('memberModalTitle').textContent = 'Sửa Thông Tin';
+                document.getElementById('memberModal').style.display = 'block';
+            }
+        }
+        document.getElementById('memberForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('memberId').value;
+            const name = document.getElementById('memberName').value;
+            const role = document.getElementById('memberRole').value;
+            if (id) {
+                const index = membersData.findIndex(m => m.id == id);
+                if (index !== -1) membersData[index] = { ...membersData[index], name, role };
+            } else {
+                const newId = Date.now();
+                membersData.push({ id: newId, name, role });
+            }
+            saveMembersData();
+            document.getElementById('adminMemberSearch').value = '';
+            renderAdminMembers();
+            closeMemberModal();
+        });
+        function deleteMember(id) {
+            if (confirm('Bạn chắc chắn muốn xóa thành viên này?')) {
+                membersData = membersData.filter(m => m.id !== id);
+                saveMembersData();
+                document.getElementById('adminMemberSearch').value = '';
+                renderAdminMembers();
+            }
+        }
+        function changeRole(id, newRole) {
+            const index = membersData.findIndex(m => m.id === id);
+            if (index !== -1) { membersData[index].role = newRole; saveMembersData(); renderAdminMembers(); }
+        }
+        function toggleSelectAll() {
+            const isChecked = document.getElementById('selectAllMembers').checked;
+            document.querySelectorAll('.member-checkbox').forEach(cb => cb.checked = isChecked);
+            updateBulkActionState();
+        }
+        function updateBulkActionState() {
+            const checkboxes = document.querySelectorAll('.member-checkbox:checked');
+            const btn = document.getElementById('btn-bulk-delete');
+            const countSpan = document.getElementById('selected-count');
+            if (checkboxes.length > 0) { btn.style.display = 'inline-block'; countSpan.textContent = checkboxes.length; }
+            else { btn.style.display = 'none'; }
+        }
+        function bulkDeleteMembers() {
+            const checkboxes = document.querySelectorAll('.member-checkbox:checked');
+            if (checkboxes.length === 0) return;
+            if (confirm(`Bạn có chắc muốn xóa ${checkboxes.length} thành viên đã chọn?`)) {
+                // Use Number() to handle both integer and float IDs (from Date.now() + Math.random())
+                const idsToDelete = Array.from(checkboxes).map(cb => Number(cb.value));
+                membersData = membersData.filter(m => !idsToDelete.includes(m.id));
+                saveMembersData();
+                renderAdminMembers(document.getElementById('adminMemberSearch').value);
+                document.getElementById('selectAllMembers').checked = false;
+                updateBulkActionState(); // Update UI
+            }
+        }
+        document.getElementById('adminMemberSearch').addEventListener('input', (e) => renderAdminMembers(e.target.value));
+
+        // Import
+        function openImportModal() { document.getElementById('importForm').reset(); document.getElementById('importModal').style.display = 'block'; }
+        function closeImportModal() { document.getElementById('importModal').style.display = 'none'; }
+        document.getElementById('importForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = document.getElementById('importList').value;
+            if (!text.trim()) return;
+            const lines = text.split(/[\n,]/);
+            let count = 0;
+            lines.forEach(line => {
+                const name = line.trim();
+                if (name.length > 0) {
+                    membersData.push({ id: Date.now() + Math.random(), name: name, role: 'member' });
+                    count++;
+                }
+            });
+            if (count > 0) { saveMembersData(); renderAdminMembers(); alert(`Đã thêm ${count} thành viên!`); closeImportModal(); }
+            else { alert('Không tìm thấy tên nào hợp lệ.'); }
+        });
+        function deleteAllMembers() {
+            if (confirm('CẢNH BÁO: Xóa sạch toàn bộ danh sách?')) {
+                if (confirm('Chắc chắn 100%?')) { membersData = []; saveMembersData(); renderAdminMembers(); }
+            }
+        }
+
+        async function updateStats() {
+            document.getElementById('stat-notif-count').textContent = notifications.length;
+            try {
+                const media = await db.getAllMedia();
+                document.getElementById('stat-media-count').textContent = media.length;
+            } catch (e) { document.getElementById('stat-media-count').textContent = '0'; }
+            document.getElementById('stat-member-count').textContent = membersData.length;
+        }
+
+        function logout() { sessionStorage.removeItem('isLoggedIn'); window.location.href = 'login.html'; }
+
+        // Start
+        renderTable();
+        renderMediaTable();
+        loadMembersData();
+        renderAdminMembers();
+        updateStats();
+
+        // UI Helpers
+        window.onclick = function (event) {
+            if (event.target == document.getElementById('notifyModal')) closeModal();
+        }
+        // Toggle Sidebar
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const body = document.body;
+        const isCollapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+        if (isCollapsed) { body.classList.add('sidebar-collapsed'); sidebarToggle.checked = false; }
+        else { body.classList.remove('sidebar-collapsed'); sidebarToggle.checked = true; }
+        sidebarToggle.addEventListener('change', () => {
+            if (sidebarToggle.checked) { body.classList.remove('sidebar-collapsed'); localStorage.setItem('sidebarCollapsed', 'false'); }
+            else { body.classList.add('sidebar-collapsed'); localStorage.setItem('sidebarCollapsed', 'true'); }
+        });
+    </script>
+</body>
+
+</html>

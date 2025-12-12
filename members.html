@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thành Viên A1K50 - Mãi Mãi Một Gia Đình</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Background Animation -->
+    <div class="background-animation"></div>
+
+    <!-- Navigation Buttons -->
+    <a href="login.html" class="glass-btn login-btn-round" title="Đăng nhập">
+        <i class="fas fa-sign-in-alt"></i>
+    </a>
+
+    <button class="glass-btn menu-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Offcanvas Menu -->
+    <!-- Offcanvas Menu -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasMenu" aria-labelledby="offcanvasMenuLabel">
+        <div class="offcanvas-header justify-content-center position-relative">
+            <!-- Login Button Moved Outside -->
+
+            <h2 class="offcanvas-title ms-2">A1 - K50 Menu</h2>
+
+            <!-- Close Button Top Right -->
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"
+                style="position: absolute; right: 15px; top: 15px;"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav w-100">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Trang chủ</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="timeline.html">Dòng thời gian</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="gallery.html">Góc kỷ niệm</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="members.html">Thành viên</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Gương Mặt A1K50</h1>
+            <p class="lead text-white-50 mt-3">Danh sách những mảnh ghép tạo nên gia đình A1</p>
+        </div>
+    </section>
+
+    <!-- Members Section -->
+    <section class="container pb-5">
+        <!-- Search Bar -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-12 d-flex justify-content-center position-relative" style="min-height: 100px;">
+                <!-- Cosmic Search -->
+                <div class="galaxy"></div>
+                <div id="search-container">
+                    <div class="nebula"></div>
+                    <div class="starfield"></div>
+                    <div class="cosmic-dust"></div>
+                    <div class="cosmic-dust"></div>
+                    <div class="cosmic-dust"></div>
+
+                    <div class="stardust"></div>
+
+                    <div class="cosmic-ring"></div>
+
+                    <div id="main">
+                        <input id="memberSearch" class="input" name="text" type="text"
+                            placeholder="Tìm kiếm thành viên..." />
+                        <div id="input-mask"></div>
+                        <div id="cosmic-glow"></div>
+                        <div class="wormhole-border"></div>
+                        <div id="wormhole-icon">
+                            <svg stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke="#a9c7ff"
+                                fill="none" height="24" width="24" viewBox="0 0 24 24">
+                                <circle r="10" cy="12" cx="12"></circle>
+                                <path
+                                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                                </path>
+                                <path d="M2 12h20"></path>
+                            </svg>
+                        </div>
+                        <div id="search-icon">
+                            <svg stroke-linejoin="round" stroke-linecap="round" stroke-width="2"
+                                stroke="url(#cosmic-search)" fill="none" height="24" width="24" viewBox="0 0 24 24">
+                                <circle r="8" cy="11" cx="11"></circle>
+                                <line y2="16.65" x2="16.65" y1="21" x1="21"></line>
+                                <defs>
+                                    <linearGradient gradientTransform="rotate(45)" id="cosmic-search">
+                                        <stop stop-color="#a9c7ff" offset="0%"></stop>
+                                        <stop stop-color="#6e8cff" offset="100%"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teacher Section (Separate) -->
+        <div id="teacher-container" class="row justify-content-center mb-5">
+            <!-- Teacher card will be injected here -->
+        </div>
+
+        <!-- Member Grid -->
+        <div id="member-grid" class="row g-4">
+            <!-- Members will be loaded here via JS -->
+            <div class="col-12 text-center text-white">
+                <p>Đang tải danh sách thành viên...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <div class="footer-logo">A1K50</div>
+                    <p class="text-white-50">Niên khóa 2022 - 2025<br>Trường THPT Quỳnh Lưu 4</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h3>Kết nối</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary">
+            <div class="row">
+                <div class="col-md-12 text-center text-md-start">
+                    <p class="mb-0 text-white-50">&copy; 2025 Lớp A1K50. Mãi mãi một gia đình. <span
+                            class="text-danger">❤</span></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Main Script (Login Checks & Data) -->
+    <script src="script.js"></script>
+    <!-- UI Script (Typewriter etc if needed, though mostly for home) -->
+    <script src="js/script.js"></script>
+
+    <script src="js/data.js"></script>
+    <script>
+        // Inline script to render members using data from js/data.js
+        document.addEventListener('DOMContentLoaded', () => {
+            // Access CLASS_MEMBERS from js/data.js
+            if (typeof CLASS_MEMBERS !== 'undefined') {
+                const grid = document.getElementById('member-grid');
+                const searchInput = document.getElementById('memberSearch');
+
+                function getInitials(name) {
+                    const parts = name.trim().split(/\s+/);
+                    if (parts.length < 2) return name.substring(0, 2).toUpperCase();
+                    // Take first letter of the 2nd to last word
+                    const secondLastChar = parts[parts.length - 2].charAt(0);
+                    // Take first letter of the last word
+                    const lastChar = parts[parts.length - 1].charAt(0);
+                    return (secondLastChar + lastChar).toUpperCase();
+                }
+
+                function renderMembers(filter = '') {
+                    grid.innerHTML = '';
+                    const teacherContainer = document.getElementById('teacher-container');
+                    teacherContainer.innerHTML = ''; // Clear teacher
+
+                    // Load Data Priority: LocalStorage Object Array > js/data.js String Array
+                    let members = [];
+                    const stored = localStorage.getItem('classMembers');
+
+                    if (stored) {
+                        members = JSON.parse(stored);
+                    } else if (typeof CLASS_MEMBERS !== 'undefined') {
+                        // Khởi tạo dữ liệu ban đầu nếu chưa có trong LocalStorage
+                        // Thêm ID để đồng bộ với admin.html
+                        members = CLASS_MEMBERS.map((name, index) => ({
+                            id: Date.now() + index, // Tạo ID giả lập
+                            name: name,
+                            role: name === "Lê Thị Hương" ? "teacher" : "member"
+                        }));
+                        // LƯU NGAY vào LocalStorage để admin.html có thể nhìn thấy dữ liệu này
+                        localStorage.setItem('classMembers', JSON.stringify(members));
+                    }
+
+                    // Filter list
+                    let filtered = members.filter(m => m.name.toLowerCase().includes(filter.toLowerCase()));
+
+                    if (filtered.length === 0) {
+                        grid.innerHTML = '<div class="col-12 text-center text-muted"><p>Không tìm thấy thành viên nào.</p></div>';
+                        return;
+                    }
+
+                    // Render Loop
+                    filtered.forEach(member => {
+                        const isTeacher = member.role === 'teacher';
+                        const initials = getInitials(member.name);
+
+                        // Teacher Special Render
+                        if (isTeacher) {
+                            const tAvatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(initials)}&background=ef4444&color=fff&size=256&font-size=0.5`;
+                            const teacherHTML = `
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="member-card teacher-card" style="display: block;">
+                                          <div class="member-avatar">
+                                              <img src="${tAvatarUrl}" alt="${member.name}" loading="lazy">
+                                          </div>
+                                          <h3 class="member-name">${member.name} <i class="fas fa-crown text-warning"></i></h3>
+                                          <p class="member-role">Giáo Viên Chủ Nhiệm</p>
+                                          <button class="btn btn-sm btn-outline-warning mt-2" onclick="openChat('${member.name}')" style="border-radius: 20px; font-size: 0.8rem;">
+                                            <i class="fas fa-comment-dots"></i> Nhắn tin
+                                          </button>
+                                    </div>
+                                </div>
+                            `;
+                            teacherContainer.innerHTML += teacherHTML; // Support multiple teachers if needed
+                        } else {
+                            // Member Render
+                            const col = document.createElement('div');
+                            col.className = 'col-6 col-md-4 col-lg-3';
+                            const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(initials)}&background=random&color=fff&size=200&font-size=0.5`;
+
+                            col.innerHTML = `
+                                 <div class="member-card">
+                                     <div class="member-avatar">
+                                         <img src="${avatarUrl}" alt="${member.name}" loading="lazy">
+                                     </div>
+                                     <h3 class="member-name">${member.name}</h3>
+                                     <p class="member-role">Thành viên</p>
+                                     <button class="btn btn-sm btn-outline-light mt-2" onclick="openChat('${member.name}')" style="border-radius: 20px; font-size: 0.8rem;">
+                                        <i class="fas fa-comment-dots"></i> Nhắn tin
+                                     </button>
+                                 </div>
+                             `;
+                            grid.appendChild(col);
+                        }
+                    });
+                }
+
+
+                // --- Auto Sync Logic ---
+                window.addEventListener('storage', (e) => {
+                    if (e.key === 'classMembers') {
+                        // Reload data from storage inside renderMembers
+                        renderMembers();
+                    }
+                });
+
+                // Initial Render
+                renderMembers();
+
+                // Search Listener
+                searchInput.addEventListener('input', (e) => {
+                    renderMembers(e.target.value);
+                });
+            }
+        });
+    </script>
+    <!-- Firebase SDK (Compatible v8) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+    <!-- Chat Logic -->
+    <script src="js/chat.js"></script>
+
+    <!-- Chat Modal UI -->
+    <div id="chatModal" class="chat-modal" style="display: none;">
+        <div class="chat-header">
+            <div class="d-flex align-items-center">
+                <span class="status-dot online"></span>
+                <span id="chatUserTitle" class="ms-2 fw-bold">Chat</span>
+            </div>
+            <span class="close-chat">&times;</span>
+        </div>
+        <div id="chatMessages" class="chat-body">
+            <!-- Messages will be loaded here -->
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="chatInput" placeholder="Nhập tin nhắn..." autocomplete="off">
+            <button id="btnSendChat"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="js/theme_settings.js"></script>
+</body>
+
+</html>
